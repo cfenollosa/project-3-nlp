@@ -1,31 +1,184 @@
-![logo_ironhack_blue 7](https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png)
+# Fake News Detection Using NLP  
+_(IronHack Mini Project)_
 
-# Natural Language Processing Challenge
+A machine learning project to classify news headlines as **real** or **fake** using **TF-IDF text vectorization** and multiple ML algorithms.  
+This repository includes preprocessing, model training, evaluation, and generation of predictions for the test dataset.
 
-## Introduction
+---
 
-Learning how to process text is a skill required for Data Scientists. 
-In this project, you will put these skills into practice to identify whether a news headline is real or fake news.
+## �� Project Overview
 
-## Project Overview
+The goal of this project is to:
 
-In the file `dataset/training_data.csv` you will find dataset containing news headlines and their tags: 
-0, if the headline is fake news, and, 1, if the headline is real news. 
+- Build an NLP model that predicts whether a headline is **real (0)** or **fake (1)**  
+- Test several ML models and compare performance  
+- Tune the best-performing algorithms  
+- Generate predictions for an unseen test dataset  
+- Save the final model + TF-IDF vectorizer for reuse  
 
-Your goal is to build a classifier that is able to distinguish between the two.
+---
 
-Once you have a classifier built, then use it to predict the labels for `dataset/testing_data.csv`. Generate a new file
-where the label `2` has been replaced by `0` (fake) or `1` (real) according to your model. Please respect the original file format, 
-do not include extra columns, and respect the column separator. 
+## �� Dataset
 
+The bootcamp provided two CSVs:
 
-## Guidance
-Like in a real life scenario, you are able to make your own choices and text treatment. 
-Use the techniques you have learned and the common packages to process this data and classify the text.
+- `training_data.csv` → contains headlines + labels  
+- `testing_data.csv` → contains headlines only  
 
-## Deliverables
+Columns:
 
-1. **Python Code:** Provide well-documented Python code that conducts the analysis.
-2. **Predictions:** A csv file in the same format as `testing_data.csv` but with the predicted labels (0 or 1)
-3. **Accuracy estimation:** Provide the teacher with your estimation of how your model will perform.
-4. **Presentation:** You will present your model in a 10-minute presentation. Your teacher will provide further instructions.
+| Column      | Description                       |
+|-------------|-----------------------------------|
+| `headline`  | Text of the news headline         |
+| `label`     | 0 = real, 1 = fake (train only)   |
+
+An **80/20 split** was used for training and validation.
+
+---
+
+## �� Text Preprocessing
+
+Preprocessing includes:
+
+- Lowercasing  
+- Removing punctuation and symbols  
+- Stripping extra whitespace  
+- TF-IDF handles tokenization + weighting  
+
+---
+
+## �� Machine Learning Models Tested
+
+All models were trained using TF-IDF features:
+
+- Logistic Regression  
+- LinearSVC  
+- Multinomial Naive Bayes  
+- Random Forest  
+- XGBoost  
+
+**Best baseline models:**  
+- Logistic Regression ~93.2 percent  
+- LinearSVC ~93.4 percent  
+
+---
+
+## �� Hyperparameter Tuning
+
+Using GridSearchCV with 3-fold cross-validation, the best tuned models were:
+
+- **Logistic Regression (tuned)** → ~93.8 percent accuracy  
+- **LinearSVC (tuned)** → ~93.6 percent accuracy  
+
+Final chosen model: **Tuned Logistic Regression**
+
+---
+
+## �� Final Model Workflow
+
+1. Fit TF-IDF on full training data  
+2. Train the tuned Logistic Regression model  
+3. Transform the test headlines  
+4. Predict labels  
+5. Replace the placeholder values in the submission template  
+6. Save predictions as `testing_predicted.csv`  
+7. Save model + vectorizer (.pkl files)  
+
+---
+
+## ▶️ How To Run This Project
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+```
+
+### 2. Create a Virtual Environment (optional but recommended)
+
+```bash
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS/Linux
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Typical libraries include:
+
+- pandas  
+- numpy  
+- scikit-learn  
+- xgboost  
+- matplotlib/seaborn (optional)  
+
+### 4. Add Your Data
+
+Place:
+
+```
+data/training_data.csv  
+data/testing_data.csv
+```
+
+### 5. Run Notebook or Scripts
+
+If using Jupyter:
+
+```bash
+jupyter notebook
+```
+
+Or if you have python scripts such as `train_model.py`:
+
+```bash
+python train_model.py
+```
+
+---
+
+## �� Suggested Folder Structure
+
+```
+.
+├── data/
+│   ├── training_data.csv
+│   └── testing_data.csv
+├── notebooks/
+│   └── NLP_Fake_News_Project.ipynb
+├── models/
+│   ├── tfidf_vectorizer.pkl
+│   └── logistic_regression_tuned.pkl
+├── reports/
+│   └── NLP_Project_Presentation.pdf
+├── testing_predicted.csv
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## �� Future Improvements
+
+- Fine-tuning transformer models like BERT or RoBERTa  
+- Adding character-level features  
+- Combining TF-IDF with pretrained embeddings  
+- Deploying as a FastAPI or Streamlit app  
+
+---
+
+## �� Team
+
+- Diogo  
+- Gabriele  
+- Natasha  
+- Rafael  
