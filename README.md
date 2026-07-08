@@ -10,7 +10,7 @@ Treinar um modelo para classificar headlines com os rótulos usados neste projet
 ## Estrutura atual
 
 ```
-/home/runner/work/project-3-nlp/project-3-nlp
+.
 ├── dataset/
 │   ├── training_data.csv
 │   └── testing_data.csv
@@ -31,7 +31,7 @@ Treinar um modelo para classificar headlines com os rótulos usados neste projet
 ## Setup local
 
 ```bash
-cd /home/runner/work/project-3-nlp/project-3-nlp
+cd <project-directory>
 python -m venv .venv
 source .venv/bin/activate   # macOS/Linux
 pip install -r requirements.txt
