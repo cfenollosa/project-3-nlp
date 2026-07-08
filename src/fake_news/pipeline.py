@@ -21,12 +21,22 @@ class EvaluationResult:
 
 
 def clean_text(text: str) -> str:
+    """Normalize text for vectorization.
+
+    Applies lowercase conversion, removes non-alphabetic characters (except
+    whitespace), and collapses repeated whitespace.
+    """
     text = str(text).lower()
     text = re.sub(r"[^a-z\s]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
 def load_training_data(path: str | Path) -> pd.DataFrame:
+    """Load tab-separated training data with columns: label and headline.
+
+    Expects no header row and validates that loaded label/headline values are
+    not null.
+    """
     df = pd.read_csv(path, sep="\t", header=None, names=["label", "headline"])
     if df[["label", "headline"]].isnull().any().any():
         raise ValueError("Training data contains null values.")
@@ -34,6 +44,11 @@ def load_training_data(path: str | Path) -> pd.DataFrame:
 
 
 def load_testing_data(path: str | Path) -> pd.DataFrame:
+    """Load tab-separated test data with placeholder label and headline.
+
+    Expects no header row and validates headline column availability so the
+    inference pipeline can transform text safely.
+    """
     df = pd.read_csv(path, sep="\t", header=None, names=["label", "headline"])
     if "headline" not in df.columns:
         raise ValueError("Testing data has invalid format.")
@@ -46,6 +61,14 @@ def build_vectorizer(
     max_df: float = 0.9,
     ngram_range: tuple[int, int] = (1, 2),
 ) -> TfidfVectorizer:
+    """Build the default TF-IDF vectorizer used by training and inference.
+
+    Args:
+        max_features: Maximum vocabulary size.
+        min_df: Minimum document frequency threshold for rare-term filtering.
+        max_df: Maximum document frequency threshold for common-term filtering.
+        ngram_range: N-gram range for feature extraction.
+    """
     return TfidfVectorizer(
         lowercase=True,
         stop_words="english",
@@ -58,6 +81,11 @@ def build_vectorizer(
 
 
 def _resolve_min_df(sample_count: int) -> int:
+    """Choose a safe min_df based on sample size.
+
+    Uses min_df=5 for normal datasets (50+ rows) and min_df=1 for very small
+    datasets to avoid pruning all vocabulary terms.
+    """
     return 5 if sample_count >= 50 else 1
 
 
@@ -66,6 +94,12 @@ def train_and_evaluate(
     test_size: float = 0.2,
     random_state: int = 42,
 ) -> tuple[TfidfVectorizer, LogisticRegression, EvaluationResult]:
+    """Train and evaluate a logistic regression classifier.
+
+    Splits data with stratification, vectorizes text with TF-IDF, trains
+    LogisticRegression (C=5, max_iter=1000), and returns model artifacts plus
+    accuracy, precision, recall, and F1 metrics.
+    """
     df = load_training_data(train_path)
     X = df["headline"]
     y = df["label"]
@@ -98,6 +132,11 @@ def fit_full_and_save(
     vectorizer_output_path: str | Path,
     random_state: int = 42,
 ) -> tuple[Path, Path]:
+    """Train on full labeled data and persist model artifacts with joblib.
+
+    Creates parent directories for output files when needed and returns the
+    saved model/vectorizer paths.
+    """
     df = load_training_data(train_path)
     X = df["headline"]
     y = df["label"]
@@ -124,6 +163,12 @@ def predict_file(
     vectorizer_path: str | Path,
     output_path: str | Path,
 ) -> Path:
+    """Run inference on test data and write predictions as tab-separated output.
+
+    Loads serialized model/vectorizer, predicts labels, writes output without
+    headers, creates parent output directories when needed, and returns output
+    file path.
+    """
     test_df = load_testing_data(test_path)
     model = joblib.load(model_path)
     vectorizer = joblib.load(vectorizer_path)
