@@ -1,13 +1,13 @@
 # Fake News Detection Using NLP
 
-Classificador de manchetes de notícias (binário) usando **TF-IDF + Logistic Regression**.
+Binary news headline classifier using **TF-IDF + Logistic Regression**.
 
-## Objetivo
-Treinar um modelo para classificar headlines com os rótulos usados neste projeto:
+## Objective
+Train a model to classify headlines with the labels used in this project:
 - `0` = **fake**
 - `1` = **real**
 
-## Estrutura atual
+## Current Structure
 
 ```
 .
@@ -28,7 +28,7 @@ Treinar um modelo para classificar headlines com os rótulos usados neste projet
 └── README.md
 ```
 
-## Setup local
+## Local Setup
 
 ```bash
 cd <project-directory>
@@ -37,7 +37,7 @@ source .venv/bin/activate   # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Treino
+## Training
 
 ```bash
 PYTHONPATH=src python scripts/train.py \
@@ -46,13 +46,13 @@ PYTHONPATH=src python scripts/train.py \
   --vectorizer-out models/tfidf_vectorizer.joblib
 ```
 
-O script:
-1. faz split treino/validação;
-2. imprime métricas de validação (accuracy/precision/recall/f1);
-3. refaz treino no dataset completo;
-4. salva modelo e vetorizar em `models/`.
+The script:
+1. splits the data into train/validation sets;
+2. prints validation metrics (accuracy/precision/recall/f1);
+3. retrains on the full dataset;
+4. saves the model and vectorizer to `models/`.
 
-## Predição
+## Prediction
 
 ```bash
 PYTHONPATH=src python scripts/predict.py \
@@ -62,7 +62,7 @@ PYTHONPATH=src python scripts/predict.py \
   --output testing_predicted.csv
 ```
 
-## Testes
+## Tests
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py' -v
@@ -70,5 +70,5 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py' -v
 
 ## Notebook
 
-`NLP_Fake_News_Project.ipynb` continua no repositório para exploração e histórico analítico.
-A execução reprodutível para treino/predição agora é feita pelos scripts em `scripts/`.
+`NLP_Fake_News_Project.ipynb` remains in the repository for exploration and analytical history.
+Reproducible training/prediction is now handled by the scripts in `scripts/`.
