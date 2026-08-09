@@ -1,31 +1,74 @@
-![logo_ironhack_blue 7](https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png)
+# Fake News Detection Using NLP
 
-# Natural Language Processing Challenge
+Binary news headline classifier using **TF-IDF + Logistic Regression**.
 
-## Introduction
+## Objective
+Train a model to classify headlines with the labels used in this project:
+- `0` = **fake**
+- `1` = **real**
 
-Learning how to process text is a skill required for Data Scientists. 
-In this project, you will put these skills into practice to identify whether a news headline is real or fake news.
+## Current Structure
 
-## Project Overview
+```
+.
+├── dataset/
+│   ├── training_data.csv
+│   └── testing_data.csv
+├── scripts/
+│   ├── train.py
+│   └── predict.py
+├── src/
+│   └── fake_news/
+│       ├── __init__.py
+│       └── pipeline.py
+├── tests/
+│   └── test_pipeline.py
+├── NLP_Fake_News_Project.ipynb
+├── requirements.txt
+└── README.md
+```
 
-In the file `dataset/training_data.csv` you will find dataset containing news headlines and their tags: 
-0, if the headline is fake news, and, 1, if the headline is real news. 
+## Local Setup
 
-Your goal is to build a classifier that is able to distinguish between the two.
+```bash
+cd <project-directory>
+python -m venv .venv
+source .venv/bin/activate   # macOS/Linux
+pip install -r requirements.txt
+```
 
-Once you have a classifier built, then use it to predict the labels for `dataset/testing_data.csv`. Generate a new file
-where the label `2` has been replaced by `0` (fake) or `1` (real) according to your model. Please respect the original file format, 
-do not include extra columns, and respect the column separator. 
+## Training
 
+```bash
+PYTHONPATH=src python scripts/train.py \
+  --train-data dataset/training_data.csv \
+  --model-out models/logistic_regression.joblib \
+  --vectorizer-out models/tfidf_vectorizer.joblib
+```
 
-## Guidance
-Like in a real life scenario, you are able to make your own choices and text treatment. 
-Use the techniques you have learned and the common packages to process this data and classify the text.
+The script:
+1. splits the data into train/validation sets;
+2. prints validation metrics (accuracy/precision/recall/f1);
+3. retrains on the full dataset;
+4. saves the model and vectorizer to `models/`.
 
-## Deliverables
+## Prediction
 
-1. **Python Code:** Provide well-documented Python code that conducts the analysis.
-2. **Predictions:** A csv file in the same format as `testing_data.csv` but with the predicted labels (0 or 1)
-3. **Accuracy estimation:** Provide the teacher with your estimation of how your model will perform.
-4. **Presentation:** You will present your model in a 10-minute presentation. Your teacher will provide further instructions.
+```bash
+PYTHONPATH=src python scripts/predict.py \
+  --test-data dataset/testing_data.csv \
+  --model models/logistic_regression.joblib \
+  --vectorizer models/tfidf_vectorizer.joblib \
+  --output testing_predicted.csv
+```
+
+## Tests
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+## Notebook
+
+`NLP_Fake_News_Project.ipynb` remains in the repository for exploration and analytical history.
+Reproducible training/prediction is now handled by the scripts in `scripts/`.
