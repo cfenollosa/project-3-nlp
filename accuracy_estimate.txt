@@ -1,0 +1,23 @@
+Fake News Classifier - Accuracy Estimate
+=========================================
+
+Model: TF-IDF (1-2 grams) + Logistic Regression
+Best hyperparameters (5-fold CV grid search): {'clf__C': 10}
+5-fold cross-validation accuracy (train split): 0.9381
+Held-out validation accuracy (20% split, unseen during training): 0.9416
+
+Classification report (validation set):
+              precision    recall  f1-score   support
+
+    fake (0)       0.95      0.94      0.94      3515
+    real (1)       0.93      0.95      0.94      3316
+
+    accuracy                           0.94      6831
+   macro avg       0.94      0.94      0.94      6831
+weighted avg       0.94      0.94      0.94      6831
+
+Confusion matrix (validation set) [rows=true, cols=pred]:
+[[3290  225]
+ [ 174 3142]]
+
+Estimated accuracy on testing_data.csv: ~94.2% (based on held-out validation performance; the test set is drawn from a similar distribution/source as training data).
